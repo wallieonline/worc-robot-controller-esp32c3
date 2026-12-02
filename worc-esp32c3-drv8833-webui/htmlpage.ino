@@ -21,7 +21,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-String getHTML() {
+const char* getHTML() {
   return R"rawliteral(
 <!DOCTYPE html>
 <html>
@@ -296,6 +296,8 @@ String getHTML() {
     .settings {
       display: flex;
       gap: 8px;
+      width: 85vw;
+      max-width: 400px;
       margin-top: 34px;
       flex-wrap: wrap;
       justify-content: center;
@@ -316,6 +318,32 @@ String getHTML() {
       border-color: #0f0;
       background: rgba(0, 255, 0, 0.1);
       box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+    }
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      padding: 3px 3px 3px 12px;
+      background: rgba(0,0,0,0.3);
+      border: 2px solid #4a4a6a;
+      border-radius: 20px;
+    }
+    .group-label {
+      color: #888;
+      font-size: 0.7rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .toggle-group .toggle-btn {
+      flex: 1;
+      padding: 4px 12px;
+    }
+    .toggle-group .toggle-btn:not(.on) {
+      border-color: transparent;
+      background: rgba(255,255,255,0.05);
     }
     .value-display {
       margin-top: 10px;
@@ -391,8 +419,11 @@ String getHTML() {
   </div>
 
   <div class="settings">
-    <button class="toggle-btn" id="btnInvertL">Inv. Left: OFF</button>
-    <button class="toggle-btn" id="btnInvertR">Inv. Right: OFF</button>
+    <div class="toggle-group">
+      <span class="group-label">Invert</span>
+      <button class="toggle-btn" id="btnInvertL">Left</button>
+      <button class="toggle-btn" id="btnInvertR">Right</button>
+    </div>
     <button class="toggle-btn on" id="btnMixer">Mixer: ON</button>
   </div>
 
@@ -450,8 +481,6 @@ String getHTML() {
       const bL = document.getElementById('btnInvertL');
       const bR = document.getElementById('btnInvertR');
       const bM = document.getElementById('btnMixer');
-      bL.textContent = 'Inv. Left: ' + (cfgInvertL ? 'ON' : 'OFF');
-      bR.textContent = 'Inv. Right: ' + (cfgInvertR ? 'ON' : 'OFF');
       bM.textContent = 'Mixer: ' + (cfgMixer ? 'ON' : 'OFF');
       bL.classList.toggle('on', cfgInvertL);
       bR.classList.toggle('on', cfgInvertR);

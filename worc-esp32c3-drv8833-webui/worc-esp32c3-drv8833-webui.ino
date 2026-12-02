@@ -85,7 +85,7 @@ void handleRoot();
 void handleWebSocket();
 void sendWebSocketMessage(const String& msg);
 void saveSettings();
-String getHTML();
+const char* getHTML();
 
 void loadSettings() {
   EEPROM.begin(4);
@@ -159,7 +159,7 @@ void prepareFastResponse() {
 
 void handleRoot() {
   prepareFastResponse();
-  server.send(200, "text/html", getHTML());
+  server.send_P(200, "text/html", getHTML());
 }
 
 void setup() {
@@ -169,11 +169,11 @@ void setup() {
   PWM_SETUP(IN2A_OUT_PIN, 1, 5000, 8); // ESP only freq = 5000 ledChannel = 1 resolution = 8
   PWM_SETUP(IN1B_OUT_PIN, 2, 5000, 8); // ESP only freq = 5000 ledChannel = 2 resolution = 8
   PWM_SETUP(IN2B_OUT_PIN, 3, 5000, 8); // ESP only freq = 5000 ledChannel = 3 resolution = 8
-  pinMode(STBY_OUT_PIN,OUTPUT);
-  pinMode(FLED_OUT_PIN,OUTPUT);
-  digitalWrite(STBY_OUT_PIN,LOW);
+  pinMode(STBY_OUT_PIN, OUTPUT);
+  pinMode(FLED_OUT_PIN, OUTPUT);
+  digitalWrite(STBY_OUT_PIN, LOW);
   delay(2000); // Wait till boot is complete
-  digitalWrite(STBY_OUT_PIN,HIGH);
+  digitalWrite(STBY_OUT_PIN, HIGH);
   // Generate ssid from chip-ID
   uint64_t chipid = ESP.getEfuseMac();
   char ssidBuf[32];
@@ -194,6 +194,7 @@ void setup() {
   // Setup WebSocket
   wsServer.begin();
   Serial.println("WebSocket server started on port 81");
+  // enableLoopWDT(); // Reset if loop() hangs for 5 s, so the motors stop
 }
 
 void loop() {
