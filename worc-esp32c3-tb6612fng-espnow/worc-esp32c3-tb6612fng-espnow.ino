@@ -70,7 +70,7 @@ volatile bool gBound = false; // Shared with OnDataRecv
 #define RC_NEUTRAL 1500
 // Wider validation range than the nominal 1000-2000 to tolerate overshoot; values outside are ignored
 #define RC_MIN 960 // Signals can sometimes be lower than 1000
-#define RC_MAX 2040 // Signals can sometime be higer than 2000
+#define RC_MAX 2040 // Signals can sometimes be higer than 2000
 #define RC_DEADBAND 40
 
 // Assign calibrated RC values
@@ -128,24 +128,24 @@ void updateMotors() {
   if (gInvertLeft) gMotorLeft = -gMotorLeft;
   if (gInvertRight) gMotorRight = -gMotorRight;
   if (gMotorLeft > 0) { // DIRECTION_FORWARD
-    digitalWrite(IN1A_OUT_PIN,HIGH);
-    digitalWrite(IN2A_OUT_PIN,LOW);
+    digitalWrite(IN1A_OUT_PIN, HIGH);
+    digitalWrite(IN2A_OUT_PIN, LOW);
   } else if (gMotorLeft < 0) { // DIRECTION_REVERSE
-    digitalWrite(IN1A_OUT_PIN,LOW);
-    digitalWrite(IN2A_OUT_PIN,HIGH);
+    digitalWrite(IN1A_OUT_PIN, LOW);
+    digitalWrite(IN2A_OUT_PIN, HIGH);
   } else { // DIRECTION_STOP
-    digitalWrite(IN1A_OUT_PIN,LOW);
-    digitalWrite(IN2A_OUT_PIN,LOW);
+    digitalWrite(IN1A_OUT_PIN, LOW);
+    digitalWrite(IN2A_OUT_PIN, LOW);
   }
   if (gMotorRight > 0) { // DIRECTION_FORWARD
-    digitalWrite(IN1B_OUT_PIN,HIGH);
-    digitalWrite(IN2B_OUT_PIN,LOW);
+    digitalWrite(IN1B_OUT_PIN, HIGH);
+    digitalWrite(IN2B_OUT_PIN, LOW);
   } else if (gMotorRight < 0) { // DIRECTION_REVERSE
-    digitalWrite(IN1B_OUT_PIN,LOW);
-    digitalWrite(IN2B_OUT_PIN,HIGH);
+    digitalWrite(IN1B_OUT_PIN, LOW);
+    digitalWrite(IN2B_OUT_PIN, HIGH);
   } else { // DIRECTION_STOP
-    digitalWrite(IN1B_OUT_PIN,LOW);
-    digitalWrite(IN2B_OUT_PIN,LOW);
+    digitalWrite(IN1B_OUT_PIN, LOW);
+    digitalWrite(IN2B_OUT_PIN, LOW);
   }
   PWM_WRITE(0, abs(gMotorLeft)); // PWMA_OUT_PIN
   PWM_WRITE(1, abs(gMotorRight)); // PWMB_OUT_PIN
@@ -181,15 +181,15 @@ void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
   if (len == sizeof(gEspn)) {
     memcpy((void *)&gEspn, incomingData, sizeof(gEspn));
     if (gEspn.gELE > unThrottleMin && gEspn.gELE < unThrottleMax) {
-      gThrottle = map(gEspn.gELE,unThrottleMin,unThrottleMax,-255,255);
-      gThrottle = constrain(gThrottle,-255,255);
+      gThrottle = map(gEspn.gELE, unThrottleMin, unThrottleMax, -255, 255);
+      gThrottle = constrain(gThrottle, -255, 255);
       if (abs(gThrottle) <= RC_DEADBAND) {
         gThrottle = 0;
       }
     }
     if (gEspn.gAIL > unSteeringMin && gEspn.gAIL < unSteeringMax) {
-      gSteering = map(gEspn.gAIL,unSteeringMin,unSteeringMax,-255,255);
-      gSteering = constrain(gSteering,-255,255);
+      gSteering = map(gEspn.gAIL, unSteeringMin, unSteeringMax, -255, 255);
+      gSteering = constrain(gSteering, -255, 255);
       if (abs(gSteering) <= RC_DEADBAND) {
         gSteering = 0;
       }
@@ -205,15 +205,15 @@ void setup() {
   //loadSettings(); // Disabled: could pick up stale values already in EEPROM on this board
   PWM_SETUP(PWMA_OUT_PIN, 0, 5000, 8); // ESP only freq = 5000 ledChannel = 0 resolution = 8
   PWM_SETUP(PWMB_OUT_PIN, 1, 5000, 8); // ESP only freq = 5000 ledChannel = 1 resolution = 8
-  pinMode(IN2A_OUT_PIN,OUTPUT);
-  pinMode(IN1A_OUT_PIN,OUTPUT);
-  pinMode(STBY_OUT_PIN,OUTPUT);
-  pinMode(IN1B_OUT_PIN,OUTPUT);
-  pinMode(IN2B_OUT_PIN,OUTPUT);
-  pinMode(FLED_OUT_PIN,OUTPUT);
+  pinMode(IN2A_OUT_PIN, OUTPUT);
+  pinMode(IN1A_OUT_PIN, OUTPUT);
+  pinMode(STBY_OUT_PIN, OUTPUT);
+  pinMode(IN1B_OUT_PIN, OUTPUT);
+  pinMode(IN2B_OUT_PIN, OUTPUT);
+  pinMode(FLED_OUT_PIN, OUTPUT);
   digitalWrite(STBY_OUT_PIN,LOW); // Keep motor driver in standby during boot
   delay(2000); // Wait till boot is complete
-  digitalWrite(STBY_OUT_PIN,HIGH);
+  digitalWrite(STBY_OUT_PIN, HIGH);
   // Set device as a Wi-Fi Station (manual init: disables A-MPDU & power-save for lowest ESP-NOW latency)
   esp_netif_init();
   wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();

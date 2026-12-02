@@ -68,7 +68,7 @@ volatile bool gBound = false; // Shared with OnDataRecv
 #define RC_NEUTRAL 1500
 // Wider validation range than the nominal 1000-2000 to tolerate overshoot; values outside are ignored
 #define RC_MIN 960 // Signals can sometimes be lower than 1000
-#define RC_MAX 2040 // Signals can sometime be higer than 2000
+#define RC_MAX 2040 // Signals can sometimes be higer than 2000
 #define RC_DEADBAND 40
 
 // Assign calibrated RC values
@@ -177,15 +177,15 @@ void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
   if (len == sizeof(gEspn)) {
     memcpy((void *)&gEspn, incomingData, sizeof(gEspn));
     if (gEspn.gELE > unThrottleMin && gEspn.gELE < unThrottleMax) {
-      gThrottle = map(gEspn.gELE,unThrottleMin,unThrottleMax,-255,255);
-      gThrottle = constrain(gThrottle,-255,255);
+      gThrottle = map(gEspn.gELE, unThrottleMin, unThrottleMax, -255, 255);
+      gThrottle = constrain(gThrottle, -255, 255);
       if (abs(gThrottle) <= RC_DEADBAND) {
         gThrottle = 0;
       }
     }
     if (gEspn.gAIL > unSteeringMin && gEspn.gAIL < unSteeringMax) {
-      gSteering = map(gEspn.gAIL,unSteeringMin,unSteeringMax,-255,255);
-      gSteering = constrain(gSteering,-255,255);
+      gSteering = map(gEspn.gAIL, unSteeringMin, unSteeringMax, -255, 255);
+      gSteering = constrain(gSteering, -255, 255);
       if (abs(gSteering) <= RC_DEADBAND) {
         gSteering = 0;
       }
@@ -203,11 +203,11 @@ void setup() {
   PWM_SETUP(IN2A_OUT_PIN, 1, 5000, 8); // ESP only freq = 5000 ledChannel = 1 resolution = 8
   PWM_SETUP(IN1B_OUT_PIN, 2, 5000, 8); // ESP only freq = 5000 ledChannel = 2 resolution = 8
   PWM_SETUP(IN2B_OUT_PIN, 3, 5000, 8); // ESP only freq = 5000 ledChannel = 3 resolution = 8
-  pinMode(STBY_OUT_PIN,OUTPUT);
-  pinMode(FLED_OUT_PIN,OUTPUT);
-  digitalWrite(STBY_OUT_PIN,LOW); // Keep motor driver in standby during boot
+  pinMode(STBY_OUT_PIN, OUTPUT);
+  pinMode(FLED_OUT_PIN, OUTPUT);
+  digitalWrite(STBY_OUT_PIN, LOW); // Keep motor driver in standby during boot
   delay(2000); // Wait till boot is complete
-  digitalWrite(STBY_OUT_PIN,HIGH);
+  digitalWrite(STBY_OUT_PIN, HIGH);
   // Set device as a Wi-Fi Station (manual init: disables A-MPDU & power-save for lowest ESP-NOW latency)
   esp_netif_init();
   wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
