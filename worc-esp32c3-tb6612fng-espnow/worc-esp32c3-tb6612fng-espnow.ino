@@ -27,14 +27,14 @@
 #include <EEPROM.h>
 
 // Assign TB6612FNG pins
-#define PWMA_OUT_PIN 6
-#define IN2A_OUT_PIN 7
-#define IN1A_OUT_PIN 8
-#define STBY_OUT_PIN 9
-#define IN1B_OUT_PIN 10
-#define IN2B_OUT_PIN 20
-#define PWMB_OUT_PIN 21
-#define FLED_OUT_PIN 2 // Free GPIO for status LED
+#define PWMA_OUT_PIN 6   // Left motor PWM
+#define IN2A_OUT_PIN 7   // Left motor IN2
+#define IN1A_OUT_PIN 8   // Left motor IN1
+#define STBY_OUT_PIN 9   // Standby pin
+#define IN1B_OUT_PIN 10  // Right motor IN1
+#define IN2B_OUT_PIN 20  // Right motor IN2
+#define PWMB_OUT_PIN 21  // Right motor PWM
+#define FLED_OUT_PIN 2   // Free GPIO for status LED
 
 // Arduino-ESP32 core 2.x / 3.x compatibility (LEDC PWM API)
 #if ESP_ARDUINO_VERSION_MAJOR >= 3

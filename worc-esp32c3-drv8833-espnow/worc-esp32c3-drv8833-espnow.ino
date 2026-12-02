@@ -27,12 +27,12 @@
 #include <EEPROM.h>
 
 // Assign DRV8833 pins
-#define IN2A_OUT_PIN 6
-#define IN1A_OUT_PIN 7
-#define STBY_OUT_PIN 5
-#define IN1B_OUT_PIN 9
-#define IN2B_OUT_PIN 10
-#define FLED_OUT_PIN 8
+#define IN2A_OUT_PIN 6   // Left motor IN2
+#define IN1A_OUT_PIN 7   // Left motor IN1
+#define STBY_OUT_PIN 5   // Standby pin
+#define IN1B_OUT_PIN 9   // Right motor IN1
+#define IN2B_OUT_PIN 10  // Right motor IN2
+#define FLED_OUT_PIN 8   // Onboard LED
 
 // Arduino-ESP32 core 2.x / 3.x compatibility (LEDC PWM API)
 #if ESP_ARDUINO_VERSION_MAJOR >= 3
