@@ -239,10 +239,11 @@ void setup() {
 
 void loop() {
   static uint32_t current_millis;
+  uint32_t lastCmd = lastCommandTime; // Read before millis(), so lastCmd is never newer than current_millis
   current_millis = millis();
   if (isPairing(current_millis)) {
     digitalWrite(FLED_OUT_PIN, (current_millis / 50) % 2); // Blink fast while pairing
-  } else if (current_millis - lastCommandTime > COMMAND_TIMEOUT) { // Command timeout (safety feature)
+  } else if (current_millis - lastCmd > COMMAND_TIMEOUT) { // Command timeout (safety feature)
     if (gThrottle != 0 || gSteering != 0) {
       gThrottle = 0;
       gSteering = 0;
