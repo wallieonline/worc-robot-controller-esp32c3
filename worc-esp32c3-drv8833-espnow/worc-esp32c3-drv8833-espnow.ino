@@ -159,9 +159,9 @@ void OnDataRecv(const esp_now_recv_info_t* info, const uint8_t *incomingData, in
 #else
 void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
 #endif
-  uint32_t current_millis = millis();
+  uint32_t currentMillis = millis();
   // Bind mode: capture the sender MAC from the callback arguments when the BIND signal is received
-  if (isPairing(current_millis)) {
+  if (isPairing(currentMillis)) {
     if (len == sizeof(BIND_MSG) - 1 && memcmp(incomingData, BIND_MSG, sizeof(BIND_MSG) - 1) == 0) {
       memcpy((void *)gBoundMac, mac, 6);
       gBound = true;
@@ -192,7 +192,7 @@ void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
     }
     //Serial.print(gEspn.gTHR); Serial.print("  ");
     //Serial.print(gEspn.gRUD); Serial.println();
-    lastCommandTime = current_millis;
+    lastCommandTime = currentMillis;
   }
 }
 
@@ -232,18 +232,18 @@ void setup() {
 }
 
 void loop() {
-  static uint32_t current_millis;
-  uint32_t lastCmd = lastCommandTime; // Read before millis(), so lastCmd is never newer than current_millis
-  current_millis = millis();
-  if (isPairing(current_millis)) {
-    digitalWrite(FLED_OUT_PIN, (current_millis / 50) % 2); // Blink fast while pairing
-  } else if (current_millis - lastCmd > COMMAND_TIMEOUT) { // Command timeout (safety feature)
+  static uint32_t currentMillis;
+  uint32_t lastCmd = lastCommandTime; // Read before millis(), so lastCmd is never newer than currentMillis
+  currentMillis = millis();
+  if (isPairing(currentMillis)) {
+    digitalWrite(FLED_OUT_PIN, (currentMillis / 50) % 2); // Blink fast while pairing
+  } else if (currentMillis - lastCmd > COMMAND_TIMEOUT) { // Command timeout (safety feature)
     if (gThrottle != 0 || gSteering != 0) {
       gThrottle = 0;
       gSteering = 0;
       Serial.println("Command timeout - stopping motors");
     }
-    digitalWrite(FLED_OUT_PIN, (current_millis / 250) % 2); // Failsafe LED blinking
+    digitalWrite(FLED_OUT_PIN, (currentMillis / 250) % 2); // Failsafe LED blinking
   } else {
     digitalWrite(FLED_OUT_PIN, LOW); // Link ok LED solid on
   }
