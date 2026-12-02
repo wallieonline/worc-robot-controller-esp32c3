@@ -68,7 +68,7 @@ volatile bool gBound = false; // Shared with OnDataRecv
 #define RC_NEUTRAL 1500
 // Wider validation range than the nominal 1000-2000 to tolerate overshoot; values outside are ignored
 #define RC_MIN 960 // Signals can sometimes be lower than 1000
-#define RC_MAX 2040 // Signals can sometimes be higer than 2000
+#define RC_MAX 2040 // Signals can sometimes be higher than 2000
 #define RC_DEADBAND 40
 
 // Assign calibrated RC values

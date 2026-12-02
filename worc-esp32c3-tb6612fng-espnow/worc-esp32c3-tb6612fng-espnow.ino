@@ -70,7 +70,7 @@ volatile bool gBound = false; // Shared with OnDataRecv
 #define RC_NEUTRAL 1500
 // Wider validation range than the nominal 1000-2000 to tolerate overshoot; values outside are ignored
 #define RC_MIN 960 // Signals can sometimes be lower than 1000
-#define RC_MAX 2040 // Signals can sometimes be higer than 2000
+#define RC_MAX 2040 // Signals can sometimes be higher than 2000
 #define RC_DEADBAND 40
 
 // Assign calibrated RC values
@@ -211,7 +211,7 @@ void setup() {
   pinMode(IN1B_OUT_PIN, OUTPUT);
   pinMode(IN2B_OUT_PIN, OUTPUT);
   pinMode(FLED_OUT_PIN, OUTPUT);
-  digitalWrite(STBY_OUT_PIN,LOW); // Keep motor driver in standby during boot
+  digitalWrite(STBY_OUT_PIN, LOW); // Keep motor driver in standby during boot
   delay(2000); // Wait till boot is complete
   digitalWrite(STBY_OUT_PIN, HIGH);
   // Set device as a Wi-Fi Station (manual init: disables A-MPDU & power-save for lowest ESP-NOW latency)
